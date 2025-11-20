@@ -181,7 +181,7 @@ enum SparqlSyntaxErrorKind {
     InvalidBaseIri(#[from] IriParseError),
     #[error(transparent)]
     Syntax(#[from] peg::error::ParseError<LineCol>),
-    #[error("The blank node {0} cannot be shared by multiple blocks")]
+    #[error("The blank node {0} is used in multiple INSERT DATA blocks, but blank nodes must be unique to each block. Use different blank node labels for each block or combine the triples into a single block.")]
     SharedBlankNode(BlankNode),
 }
 

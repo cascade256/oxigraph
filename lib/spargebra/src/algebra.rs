@@ -1003,6 +1003,7 @@ impl GraphPattern {
     }
 
     /// Calls `callback` on each [in-scope variable](https://www.w3.org/TR/sparql11-query/#variableScope) occurrence.
+    #[inline]
     pub fn on_in_scope_variable<'a>(&'a self, mut callback: impl FnMut(&'a Variable)) {
         self.lookup_in_scope_variables(&mut callback)
     }
@@ -1215,6 +1216,7 @@ pub(crate) struct SparqlGraphRootPattern<'a> {
 }
 
 impl<'a> SparqlGraphRootPattern<'a> {
+    #[inline]
     pub fn new(pattern: &'a GraphPattern, dataset: Option<&'a QueryDataset>) -> Self {
         Self { pattern, dataset }
     }
